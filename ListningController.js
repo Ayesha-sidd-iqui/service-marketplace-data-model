@@ -1,4 +1,5 @@
-const listingSchema = require("./listingSchema");
+const Listing= require("./listingSchema");
+
 
 const listings = [
   { listing_id: "LISTING-0001",
@@ -30,7 +31,6 @@ const listings = [
       category: "Electronics",
        price: 118,
         status: "open" },
-
 
   { listing_id: "LISTING-0006",
      provider: "Provider B", 
@@ -157,14 +157,29 @@ const listings = [
        status: "pending" }
 ];
 
-
 const ListingData = async (req, res) => {
     try {
-        const result = await listingSchema.insertMany(listings);
+        console.log("ListingData controller called");
 
-        
+        const result = await Listing.insertMany(listings);
+
+        console.log("Inserted records:", result.length);
+
+        res.status(201).json({
+            success: true,
+            message: "Listings inserted successfully",
+            data: result
+        });
+
     } catch (error) {
-     
+        console.log("Insert Error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Error inserting listings",
+            error: error.message
+        });
     }
 };
-module.exports = listings;
+
+module.exports = {ListingData };
